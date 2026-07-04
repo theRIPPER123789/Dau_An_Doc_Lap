@@ -1,16 +1,16 @@
 const fetchData = async () => {
-    const response = await fetch("./data/Khang-chien.json");
+    const response = await fetch("./src//JSON/Khang-chien.json");
     const data = await response.json();
     return data.wars;
 }
 
 const displayCourses = async (war) => {
 
-    const coursesContainer = document.getElementById("warsContainer");
-    coursesContainer.innerHTML = "";
+    const warContainer = document.getElementById("warsContainer");
+    warContainer.innerHTML = "";
 
     let htmls = "";
-    htmls = courses.map(war => {
+    htmls = war.map(war => {
         return `
             <div class="war-card">
 
@@ -30,7 +30,7 @@ const displayCourses = async (war) => {
         `
     }).join("");
 
-    coursesContainer.innerHTML = htmls;
+    warContainer.innerHTML = htmls;
 };
 
 fetchData().then(displayCourses);
