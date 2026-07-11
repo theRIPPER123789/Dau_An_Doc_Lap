@@ -3,7 +3,7 @@ const fetchDetailWar = async () => {
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
 
-    const response = await fetch('./data/Khang-chien.json');
+    const response = await fetch('./src//JSON/Khang-chien.json');
     const data = await response.json();
 
     const war = data.wars.find(item => item.id === id)

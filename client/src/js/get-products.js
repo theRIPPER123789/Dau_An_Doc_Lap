@@ -17,8 +17,9 @@ export async function getProductList(container, limitCount) {
                 <div class="card-body">
                     <h3>${product.name}</h3>
                     <p>${product.detail}</p>
-                    <br><br><br><br><br>
-                    <a href="./Khang-chien.html" class="button">Xem chi tiết</a>
+                    <a href="./Khang-chien.html" class="button mt-auto">
+                    Xem chi tiết
+                    </a>
                 </div>
             </div>
             `;

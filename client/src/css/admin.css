@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 260px;
+    background: #1a1a1a;
+    border-right: 3px solid #b30000;
+    padding: 20px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo h2 {
+    color: #ff2d2d;
+    font-weight: 700;
+    margin: 0;
+}
+
+.logo span {
+    color: #fff;
+    letter-spacing: 2px;
+}
+
+.menu {
+    list-style: none;
+    padding: 0;
+}
+
+.menu li {
+    margin-bottom: 12px;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: white;
+    display: block;
+    padding: 12px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.menu li a:hover,
+.menu .active a {
+    background: #b30000;
+}
+
+.menu i {
+    width: 25px;
+}
+
+/* Main */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.admin-info {
+    background: #1f1f1f;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+/* Card */
+
+.stat-card {
+    background: #1a1a1a;
+    border-left: 5px solid #cc0000;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.stat-card h3 {
+    font-size: 2rem;
+    color: #ff4040;
+}
+
+.stat-card p {
+    margin-top: 10px;
+}
+
+/* Content */
+
+.content-box {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.content-box h4 {
+    margin-bottom: 20px;
+    color: #ff4040;
+}
+
+/* Form */
+
+.form-control,
+.form-select {
+    background: #262626;
+    border: 1px solid #444;
+    color: white;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: #262626;
+    color: white;
+    border-color: #ff4040;
+    box-shadow: none;
+}
+
+.btn-save {
+    background: #b30000;
+    color: white;
+    margin-right: 10px;
+}
+
+.btn-save:hover {
+    background: #d60000;
+    color: white;
+}
+
+.btn-reset {
+    background: #444;
+    color: white;
+}
+
+.btn-reset:hover {
+    background: #666;
+    color: white;
+}
+
+/* Table */
+
+.custom-table {
+    color: white;
+}
+
+.custom-table th {
+    background: #b30000;
+}
+
+.custom-table td {
+    vertical-align: middle;
+}
+
+.table-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 992px) {
+
+    .admin-wrapper {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
