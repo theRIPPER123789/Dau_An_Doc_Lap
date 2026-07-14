@@ -62,15 +62,21 @@ async function loadProducts() {
 
             <td>${product.detail}</td>
 
-                <td>
-                     <button class="btn btn-warning btn-sm">
-                     Sửa
-                </button>
+            <td>${
+                product.createdAt
+                ? product.createdAt.toDate().toLocaleDateString("vi-VN")
+                : "Chưa có"
+            }</td>
 
-                    <button class="btn btn-danger btn-sm">
-                    Xóa
-                 </button>
-            </td>
+                <td>
+                    <button class="btn btn-warning btn-sm">
+                        Sửa
+                    </button>
+
+                    <button class="btn btn-danger btn-sm btn-delete-product" data-id="${doc.id}">
+                        Xóa
+                    </button>
+                </td>
         </tr>
       `;
             index++;
