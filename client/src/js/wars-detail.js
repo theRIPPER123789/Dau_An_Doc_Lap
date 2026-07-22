@@ -1,12 +1,18 @@
+import { db } from './firebase-config.js';
+import { doc, getDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
 const fetchDetailWar = async () => {
 
     const urlParams = new URLSearchParams(window.location.search);
     const id = urlParams.get('id');
+    
+    // const response = await fetch('./src//JSON/Khang-chien.json');
+    // const data = await response.json();
 
-    const response = await fetch('./src//JSON/Khang-chien.json');
-    const data = await response.json();
+    const response = await getDoc(doc(db, "products", id));
+    const war = response.data();
 
-    const war = data.wars.find(item => item.id === id)
+    // console.log("Chi tiết chiến tranh:", war);
 
     const detailContainer = document.getElementById('war-detail');
 
@@ -16,7 +22,7 @@ const fetchDetailWar = async () => {
     }
 
     detailContainer.innerHTML = `
-        <h2 class="war-name">${war.title}</h2>
+        <h2 class="war-name">${war.name}</h2>
 
         <ul class="nav nav-pills justify-content-center mb-4">
             <li class="nav-item">
@@ -35,29 +41,29 @@ const fetchDetailWar = async () => {
 
         <div class="tab-content">
             <div class="tab-pane fade show active" id="time">
-                <p><strong>Thời gian:</strong> ${war.time}</p>
+                <p><strong>Thời gian:</strong> ${war.timeline}</p>
                 <p><strong>Đối thủ:</strong> ${war.enemy}</p>
                 <p><strong>Lãnh đạo:</strong> ${war.leader}</p>
-                <p>${war.description}</p>
+                <p>${war.detail}</p>
             </div>
 
             <div class="tab-pane fade" id="process">
-                <h4>Bối cảnh</h4>
+                <h4><strong>Quá trình</strong></h4>
                 ${createList(war.details?.background)}
 
-                <h4>Các giai đoạn</h4>
+                <h4><strong>Các giai đoạn</strong></h4>
                 ${createPhases(war.details?.phases)}
             </div>
 
             <div class="tab-pane fade" id="meaning">
-                ${createList(war.details?.meaning)}
+                ${createList(war.meaning)}
             </div>
 
             <div class="tab-pane fade" id="result">
-                <h4>Kết quả</h4>
+                <h4><strong>Kết quả</strong></h4>
                 ${createList(war.details?.result)}
 
-                <h4>Tư liệu</h4>
+                <h4><strong>Tư liệu</strong></h4>
                 ${createList(war.details?.documents)}
             </div>
         </div>

@@ -62,11 +62,10 @@ async function loadProducts() {
 
             <td>${product.detail}</td>
 
-            <td>${
-                product.createdAt
-                ? product.createdAt.toDate().toLocaleDateString("vi-VN")
-                : "Chưa có"
-            }</td>
+            <td>${product.createdAt
+                    ? product.createdAt.toDate().toLocaleDateString("vi-VN")
+                    : "Chưa có"
+                }</td>
 
                 <td>
                     <button class="btn btn-warning btn-sm">
@@ -106,33 +105,47 @@ async function loadProducts() {
 
 // Thêm sản phẩm 
 document.getElementById('product-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
+    event.preventDefault();
 
-  const productName = document.getElementById("product_name").value;
-  const productShortDescription = document.getElementById("form-short-description").value;
-  const productDetail = document.getElementById("form-detail").value;
+    const productName = document.getElementById("war-title").value;
+    const productTimeline = document.getElementById("war-timeline").value;
+    const productEnemy = document.getElementById("war-enemy").value;
+    const productLeader = document.getElementById("war-leader").value;
+    const productDetail = document.getElementById("war-description").value;
+    const productProcess = document.getElementById("war-process").value;
+    const productMeaning = document.getElementById("war-meaning").value;
+    const productOutcome = document.getElementById("war-outcome").value;
+    const productPhases = document.getElementById("war-phases").value;
+    const productDocuments = document.getElementById("war-documents").value;
 
-  if (!productName || !productShortDescription || !productDetail) {
-    alert("Vui lòng điền đầy đủ thông tin!");
-    return;
-  }
+    if (!productName || !productTimeline || !productEnemy || !productLeader || !productDetail || !productProcess || !productMeaning || !productOutcome || !productPhases || !productDocuments) {
+        alert("Vui lòng điền đầy đủ thông tin!");
+        return;
+    }
 
-  try {
-    await addDoc(collection(db, "products"), {
-      name: productName,
-      shortDescription: productShortDescription,
-      detail: productDetail,
-      imageUrl: "",
-      createdAt: serverTimestamp(),
-    });
+    try {
+        await addDoc(collection(db, "products"), {
+            name: productName,
+            timeline: productTimeline,
+            enemy: productEnemy,
+            leader: productLeader,
+            detail: productDetail,
+            process: productProcess,
+            meaning: productMeaning,
+            outcome: productOutcome,
+            phases: productPhases,
+            documents: productDocuments,
+            imageUrl: "",
+            createdAt: serverTimestamp(),
+        });
 
-    alert("Thêm sản phẩm thành công!");
-    document.getElementById("product-form").reset();
-    await loadProducts();
-  } catch (error) {
-    console.error("Lỗi khi thêm sản phẩm:", error);
-    alert("Có lỗi xảy ra khi thêm sản phẩm!");
-  }
+        alert("Thêm sản phẩm thành công!");
+        document.getElementById("product-form").reset();
+        await loadProducts();
+    } catch (error) {
+        console.error("Lỗi khi thêm sản phẩm:", error);
+        alert("Có lỗi xảy ra khi thêm sản phẩm!");
+    }
 });
 
 loadProducts();

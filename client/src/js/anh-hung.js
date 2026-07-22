@@ -18,9 +18,9 @@ const displayCourses = async (war) => {
             <div class="hero-grid">
 
             <div class="hero-card">
-                <img src="./img/Anh hùng/Trần Hưng Đạo.png">
-                <h3>Trần Hưng Đạo</h3>
-                <p>Vị anh hùng dân tộc lãnh đạo quân dân Đại Việt 3 lần đánh bại quân Nguyên – Mông.</p>
+                <img src="${war.image}" alt="${war.name}">
+                <h3>${war.name}</h3>
+                <p>${war.description}</p>
                 <a href="https://www.youtube.com/watch?v=G18c1CZdyFk" target="_blank" class="hero-btn">
                     Xem Video
                 </a>
