@@ -43,16 +43,16 @@ const fetchDetailWar = async () => {
             <div class="tab-pane fade show active" id="time">
                 <p><strong>Thời gian:</strong> ${war.timeline}</p>
                 <p><strong>Đối thủ:</strong> ${war.enemy}</p>
-                <p><strong>Lãnh đạo:</strong> ${war.leader}</p>
-                <p>${war.detail}</p>
+                <p><strong>Lãnh đạo:</strong> ${createList(war.leader)}</p>
+                <p><strong>Mô tả:</strong> ${createList(war.detail)}</p>
             </div>
 
             <div class="tab-pane fade" id="process">
                 <h4><strong>Quá trình</strong></h4>
-                ${createList(war.details?.background)}
+                ${createList(war.process)}
 
                 <h4><strong>Các giai đoạn</strong></h4>
-                ${createPhases(war.details?.phases)}
+                ${createList(war.phases)}
             </div>
 
             <div class="tab-pane fade" id="meaning">
@@ -61,10 +61,10 @@ const fetchDetailWar = async () => {
 
             <div class="tab-pane fade" id="result">
                 <h4><strong>Kết quả</strong></h4>
-                ${createList(war.details?.result)}
+                ${createList(war.outcome)}
 
                 <h4><strong>Tư liệu</strong></h4>
-                ${createList(war.details?.documents)}
+                ${createList(war.documents)}
             </div>
         </div>
     `;
@@ -86,15 +86,15 @@ const createList = (data) => {
     </ul>`;
 };
 
-const createPhases = (phases) => {
-    if (!phases) return "";
+// const createPhases = (phases) => {
+//     if (!phases) return "";
 
-    return phases.map(p => `
-        <div class="phase">
-            <h5>${p.period} – ${p.title}</h5>
-            ${createList(p.content)}
-        </div>
-    `).join("");
-};
+//     return phases.map(p => `
+//         <div class="phase">
+//             <h5>${p.period} – ${p.title}</h5>
+//             ${createList(p.content)}
+//         </div>
+//     `).join("");
+// };
 
 fetchDetailWar();
