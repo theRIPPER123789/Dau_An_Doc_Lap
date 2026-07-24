@@ -41,8 +41,7 @@ const handleRegister = (event) => {
     }
 
     createUserWithEmailAndPassword(auth, email, password)
-        .then((userCredential) => {
-            // Signed up 
+        .then(async (userCredential) => {
             const user = userCredential.user;
 
             const userData = {
@@ -50,15 +49,29 @@ const handleRegister = (event) => {
                 email,
                 password,
                 role_id,
-            }
-            alert("Đăng kí thành công");
-            return addDoc(collection(db, "users"), userData);
+                createdAt: new Date()
+            };
+
+            await addDoc(collection(db, "users"), userData);
+            alert("Đăng ký thành công! Vui lòng đăng nhập.");
             window.location.href = 'login.html';
         })
         .catch((error) => {
-            alert(error.message);
-            console.log(error.code);
+            console.error("Lỗi đăng ký:", error);
+            let msg = "Đăng ký thất bại!";
+            if (error.code === 'auth/email-already-in-use') {
+                msg = "Email này đã được sử dụng!";
+            } else if (error.code === 'auth/invalid-email') {
+                msg = "Email không đúng định dạng!";
+            } else if (error.code === 'auth/weak-password') {
+                msg = "Mật khẩu quá yếu!";
+            } else {
+                msg = `Lỗi (${error.code}): ${error.message}`;
+            }
+            alert(msg);
         });
-}
+};
 
-registerFrom.addEventListener('submit', handleRegister);
+if (registerFrom) {
+    registerFrom.addEventListener('submit', handleRegister);
+}

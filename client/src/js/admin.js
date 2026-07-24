@@ -34,10 +34,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         await loadProducts();
 
     } catch (err) {
-        console.error("Lỗi khi thêm sản phẩm:", err);
-        alert("Có lỗi xảy ra khi thêm sản phẩm!");
+        console.error("Lỗi khi kiểm tra quyền:", err);
     }
-})
+});
 
 
 // Hiển thị sản phẩm 
@@ -50,11 +49,12 @@ async function loadProducts() {
 
         querySnapshot.forEach((doc) => {
             const product = doc.data();
+            const imgSrc = product.image || product.imageUrl || 'https://via.placeholder.com/150';
             htmls += `
         <tr class="product-item text-center">
              <th>${index}</th>
-                <td>
-            <img src="${product.image}" alt="${product.name}" class="product-image">
+                 <td>
+            <img src="${imgSrc}" alt="${product.name}" class="product-image" style="max-width: 80px; max-height: 80px; object-fit: cover;">
              </td>
 
             <td>${product.name}</td>
@@ -117,13 +117,60 @@ document.getElementById('product-form').addEventListener('submit', async (event)
     const productOutcome = document.getElementById("war-outcome").value;
     const productPhases = document.getElementById("war-phases").value;
     const productDocuments = document.getElementById("war-documents").value;
+    const imageInput = document.getElementById("war-image");
 
     if (!productName || !productTimeline || !productEnemy || !productLeader || !productDetail || !productProcess || !productMeaning || !productOutcome || !productPhases || !productDocuments) {
         alert("Vui lòng điền đầy đủ thông tin!");
         return;
     }
 
+    const saveBtn = event.target.querySelector('.btn-save');
+    const originalBtnText = saveBtn ? saveBtn.innerText : "Lưu bài viết";
+
+    let imageUrl = "";
+    if (imageInput && imageInput.files && imageInput.files[0]) {
+        const file = imageInput.files[0];
+        const formData = new FormData();
+        formData.append("image", file);
+
+        try {
+            if (saveBtn) {
+                saveBtn.disabled = true;
+                saveBtn.innerText = "Đang tải ảnh lên Cloudinary...";
+            }
+
+            const response = await fetch("http://localhost:3000/upload", {
+                method: "POST",
+                body: formData,
+            });
+
+            const data = await response.json();
+            if (data.success && data.data && data.data.secure_url) {
+                imageUrl = data.data.secure_url;
+            } else {
+                alert("Upload ảnh thất bại: " + (data.message || "Lỗi từ server upload"));
+                if (saveBtn) {
+                    saveBtn.disabled = false;
+                    saveBtn.innerText = originalBtnText;
+                }
+                return;
+            }
+        } catch (uploadError) {
+            console.error("Lỗi upload ảnh:", uploadError);
+            alert("Không thể kết nối tới server upload (http://localhost:3000). Vui lòng kiểm tra server!");
+            if (saveBtn) {
+                saveBtn.disabled = false;
+                saveBtn.innerText = originalBtnText;
+            }
+            return;
+        }
+    }
+
     try {
+        if (saveBtn) {
+            saveBtn.innerText = "Đang lưu dữ liệu...";
+        }
+
         await addDoc(collection(db, "products"), {
             name: productName,
             timeline: productTimeline,
@@ -135,7 +182,8 @@ document.getElementById('product-form').addEventListener('submit', async (event)
             outcome: productOutcome,
             phases: productPhases,
             documents: productDocuments,
-            imageUrl: "",
+            image: imageUrl,
+            imageUrl: imageUrl,
             createdAt: serverTimestamp(),
         });
 
@@ -145,6 +193,11 @@ document.getElementById('product-form').addEventListener('submit', async (event)
     } catch (error) {
         console.error("Lỗi khi thêm sản phẩm:", error);
         alert("Có lỗi xảy ra khi thêm sản phẩm!");
+    } finally {
+        if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.innerText = originalBtnText;
+        }
     }
 });
 

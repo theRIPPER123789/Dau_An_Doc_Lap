@@ -1,34 +1,55 @@
 const express = require('express');
-const upload = require('./utils/cloudinary');
-const multer = require('./middleware/multer');
+const fs = require('fs');
+const cloudinary = require('./utils/cloudinary');
+const upload = require('./middleware/multer');
 const cors = require("cors");
 
-const app = express()
-const port = 3000
-app.use(cors())
+const app = express();
+const port = 3000;
+
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-  res.send('my name is Nhan')
-})
+  res.send('Server Dấu Ấn Độc Lập đang chạy');
+});
 
-app.post("/upload", upload.single("image"), (req, res) => {
-  cloudinary.uploader.upload(req.file.path, (err, result) => {
-    if (err) {
-      console.log(err);
-      return res.status(500).json({
+app.post("/upload", upload.single("image"), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({
         success: false,
-        message: "Error",
+        message: "Chưa chọn file để upload",
       });
     }
 
-    res.status(200).json({
+    const result = await cloudinary.uploader.upload(req.file.path, {
+      folder: "dau_an_doc_lap"
+    });
+
+    if (fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
+
+    return res.status(200).json({
       success: true,
-      message: "Uploaded!",
+      message: "Upload thành công!",
       data: result,
     });
-  });
+  } catch (err) {
+    console.error("Cloudinary upload error:", err);
+    if (req.file && fs.existsSync(req.file.path)) {
+      fs.unlinkSync(req.file.path);
+    }
+    return res.status(500).json({
+      success: false,
+      message: "Lỗi khi upload ảnh lên Cloudinary",
+      error: err.message,
+    });
+  }
 });
 
 app.listen(port, () => {
-  console.log(`Example app listening on port ${port}`)
-})
+  console.log(`Server listening on http://localhost:${port}`);
+});
